@@ -1,0 +1,24 @@
+services:
+  jupyter:
+    build: .
+    container_name: geo-pdf-jupyter
+    ports:
+      - "8888:8888"
+    env_file:
+      - .env
+    volumes:
+      # Mount entire geo_pdf repo into /workspace
+      - ./:/workspace
+    environment:
+      PDF_FOLDER: ${PDF_FOLDER}
+      PDF_ROOT: ${PDF_ROOT}
+      PROCESSED_DIR: ${PROCESSED_DIR}
+      INTERIM_DIR: ${INTERIM_DIR}
+    command: >
+      jupyter lab
+      --ip=0.0.0.0
+      --port=8888
+      --no-browser
+      --NotebookApp.token=
+      --NotebookApp.password=
+      --allow-root
